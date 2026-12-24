@@ -22,6 +22,7 @@ The app uses the following only to provide the feature you are using. All proces
 | Text read from your photos (on-device text recognition) | Letting search find words in pictures. You can turn this off in Settings. Pictures in locked notes are never read for search |
 | Files you attach | Keeping them with a note and opening them |
 | Voice recordings you make | Voice notes |
+| Text made from a voice recording | Only when you ask for it: see section 3 |
 | Drawings | Drawing notes |
 | Reminders: date, time, repetition | Notifying you when you asked |
 | Settings: appearance, language, reminder, lock and backup choices, including the backup folder you picked | Running the app the way you set it |
@@ -32,7 +33,7 @@ Pictures and files are kept as they are given to the app. Information stored ins
 
 | Android permission | Why the app has it |
 |---|---|
-| Microphone (`RECORD_AUDIO`) | To record a voice note, only after you start one |
+| Microphone (`RECORD_AUDIO`) | To record a voice note, only after you start one. Android also requires it for turning a recording into text |
 | Foreground service and microphone foreground service | So that a recording continues when you leave the app. A notification shows it is recording, with controls to stop |
 | Notifications (`POST_NOTIFICATIONS`) | Reminders and the recording notification |
 | Exact alarms (`SCHEDULE_EXACT_ALARM`) | To show reminders at the time you chose |
@@ -46,6 +47,7 @@ The app does not ask for access to the internet, network state, location, contac
 - **Camera:** "Camera" and "Scan a page" open your phone's camera app and put the picture into the note. The camera app follows its own privacy policy.
 - **Files:** the app reads only what you pick in Android's file picker or share to it from another app, and writes only where you choose.
 - **Fingerprint and screen lock:** Android does the check. The app never sees your fingerprint, face, PIN or pattern.
+- **Voice to text:** if you choose to turn a recording into text, the app hands the recording to your device's **on-device** speech recogniser, which is part of Android or your device maker's software. The app never uses a recogniser that may send sound to a server. If your language is not yet on the device, the app asks that software to download it; your recording is not part of that request. Its own privacy policy applies to it.
 
 You can turn the microphone and notification permissions off at any time in Android's settings. The features that need them then stop working.
 
@@ -53,7 +55,8 @@ You can turn the microphone and notification permissions off at any time in Andr
 
 - Data is kept in the app's private storage, which Android closes to other apps.
 - It is excluded from Android cloud backup and device-to-device transfer.
-- **Locked notes** are encrypted (AES-256-GCM) with a key protected by the Android Keystore. Their titles are hidden in lists, widgets and reminders, and screenshots are blocked while one is open. When you open a file in a locked note, a temporary decrypted copy is made in the app's private cache; it is deleted when the app locks again or next starts.
+- **Locked notes:** the title, the content and the attached pictures, recordings and files are encrypted (AES-256-GCM) with a key protected by the Android Keystore. A locked note's notebook, tags, colour, pin, dates and reminder times are not encrypted. Its title is hidden in lists and reminders, it is not shown in widgets or search, and screenshots are blocked while it is open. When a picture, recording or file in a locked note is opened, a temporary decrypted copy is made in the app's private cache; it is deleted the next time you open the app after the lock time has passed, or when the app next starts.
+- **Temporary working files**, such as a photo just taken, can remain in the app's private storage until Android or you clear them.
 - **Other notes are not encrypted by the app.** Use your device's screen lock to protect them.
 - **Password-protected backups** are encrypted with a key derived from your password. The app does not store the password. So that nightly backups can run, it keeps the derived key, encrypted with the Android Keystore. We cannot recover a forgotten password.
 - A technical error message may be written to Android's system log on your device. The app does not send it anywhere.
